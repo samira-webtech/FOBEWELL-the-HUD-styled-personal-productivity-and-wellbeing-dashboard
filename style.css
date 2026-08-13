@@ -1,0 +1,887 @@
+
+  /* @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap'); */
+
+/* @import url("https://fonts.googleapis.com/css2?family=VT323&display=swap"); */
+
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+
+
+@media (max-width: 768px) {
+
+  /* .container2 {
+    flex-direction: column;
+    align-items: center;
+  } */
+
+  .container2 {
+  display: flex;
+  flex-wrap: wrap; /* allows wrapping when needed */
+  align-items: flex-start; /* keeps boxes aligned at the top */
+  gap: 20px; /* spacing between boxes */
+}
+
+.headline-wrapper{
+    flex-direction: column;
+    align-items: center;
+}
+
+  .right-side {
+    flex-direction: column;
+    /* width: 100%; */
+  
+    align-items: center;
+  }
+
+
+  .ffbox {
+    /* margin: 20px 0; */
+    /* width: 100%; */
+
+      flex-direction: column;
+    align-items: center;
+  }
+
+  .card, .card3-pomodoro {
+    /* width: 90%;
+    margin: 10px auto; */
+      flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+
+
+body {
+  margin: 0;
+  /* height: 100vh; */
+  background-color: #000;
+  /* font-family: "Luckiest Guy", cursive; */
+  color: #e1dae793;
+  padding: 40px 50px;
+  overflow: scroll;
+  scroll-behavior: smooth;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: auto;
+
+}
+
+.flicker {
+  animation: flicker 3s infinite ease-in-out alternate;
+  box-shadow: 0 0 5px rgba(44, 99, 218, 0.2);
+}
+
+
+/* //////////logo ////////////*/
+.hudheader {
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #f9f1ff;
+  height: 33px;
+  margin: 10px 0px 0px 1px;
+  /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+  /* font-family: "Luckiest Guy", cursive; */
+  font-weight: 500;
+  font-size: 20px;
+  background-color: #050508;
+  border: 1px solid rgba(105, 93, 93, 0.123);
+  border-radius: 5px;
+  width: 145px;
+  /* box-shadow: 0 0 5px rgba(44, 99, 218, 0.2);
+  animation: flicker 3s infinite ease-in-out alternate; */
+}
+
+/* //////////Grid background boxes ///////////*/
+.grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  grid-template-rows: repeat(auto-fill, minmax(50px, 2fr));
+  gap: 2px;
+  pointer-events: none;
+}
+
+.box {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(23, 18, 44, 0.993);
+  box-shadow: 0 0 5px rgba(44, 99, 218, 0.2);
+  animation: flicker 2s infinite ease-in-out alternate;
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 0.8;
+    box-shadow: 0 0 2px rgba(206, 200, 206, 0.1);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 4px rgba(156, 108, 106, 0.377);
+  }
+  100% {
+    opacity: 0.7;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.377);
+  }
+}
+
+/*///////////// alter ego Menu styles ////////////*/
+
+.menu {
+  list-style: none;
+  padding: 0px;
+  margin: 0 auto;
+  width: 110px;
+  user-select: none;
+  /* color: #18b2d4; */
+  font-family: Arial, sans-serif;
+  z-index: 10;
+}
+
+.menu-item {
+    box-shadow: rgba(241, 233, 113, 0.376) 0px 0px 4px 0px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0e0218;
+  color: #beb0c0f5;
+  padding: [top] [right] [bottom] [left];
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 10px;
+  border: 1px solid #ebe4a7;
+  /* transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1); */
+  z-index: 10;
+  margin: 8px 0 0 -70px;
+  background-color: #000000;
+  border: 1px solid rgba(105, 93, 93, 0.123);
+  border-radius: 5px;
+  width: 140px;
+  box-shadow: 0 0 5px rgba(44, 99, 218, 0.2);
+  animation: flicker 3s infinite ease-in-out alternate;
+  height: 34px;
+  z-index: 50;
+}
+
+.menu-item:hover {
+  background: #c6c4c9;
+  color: black;
+}
+
+/* Submenu list */
+.submenu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: rgb(16, 28, 54);
+
+  position: absolute;
+  left: 100%;
+  top: 0;
+  border-radius: 5px;
+  /* border: 1px solid #ccc; */
+  min-width: 180px;
+  opacity: 10;
+  visibility: hidden;
+  transform: translateX(10px);
+  /* transition: opacity 0.35s cubic-bezier(0.5, 0, 0.2, 1),
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s; */
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(207, 205, 205, 0.959);
+  user-select: none;
+}
+
+.menu-item:hover > .submenu-list {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.submenu-list li {
+  padding: 14px 16px;
+  border-bottom: 1px solid #ddd;
+  position: relative;
+  font-weight: normal;
+  /* color: #333; */
+    color: whitesmoke;
+  font-size: 14px;
+}
+
+.submenu-list li:last-child {
+  border-bottom: none;
+  border-radius: 5px;
+}
+
+.submenu-list li:hover {
+  background-color: #f4f3f8;
+  color: #000;
+  border-radius: 5px;
+}
+
+/* Info box on hover */
+.info-box {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  background: whitesmoke;
+  padding: 14px;
+  border-radius: 6px;
+  border: 1px solid #aaa;
+  width: 240px;
+  font-size: 14px;
+  color:  rgb(27, 53, 107) ;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(10px);
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s;
+  pointer-events: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+  overflow-y: auto;
+  max-height: 180px;
+}
+
+.submenu-list li:hover > .info-box {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/*////////// Alter ego options box on hover /////////*/
+.alter-ego-options {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  background-color: #0a1731;
+  color: whitesmoke;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 16px 18px;
+  width: 260px;
+  opacity: 100;
+  visibility: hidden;
+  transform: translateX(10px);
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  font-size: 14px;
+  
+}
+
+.submenu-list li:hover > .alter-ego-options {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Labels inside options */
+.alter-ego-options label {
+  display: block;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+  user-select: none;
+}
+
+.alter-ego-options label:hover {
+  color: rgb(15, 250, 250);
+  border: 1px solid rgba(0, 0, 0, 0.199);
+  border-radius: 5px;
+  background-color: #7c7a7e33;
+}
+
+input[type="radio"] {
+  display: contents;
+}
+
+/* Display selected ego */
+.display {
+  display: flex;
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #f8f8f4;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  /* user-select: none; */
+  z-index: 10;
+  background-color: rgb(0, 0, 0);
+  border: 1px solid rgba(62, 55, 65, 0.336);
+  width: 205px;
+  border-radius: 8px;
+
+
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+
+}
+
+
+.display::after {
+  display: block;
+  /* padding-top: 8px;[tested while lowering and incresing  the value of padding.it didnot work  ] */
+
+}
+
+.container {
+ 
+  width: 259px;  /* or however wide you want */
+  position: relative;
+  
+}
+
+
+/////
+/*//////// Selected ego content via CSS /////////*/
+
+#study:checked ~ .container .display::after {
+  content: "You are now:The Scholar & your alter ego name is Irish quill / Elle Wood . [Calm, curious, focused on deep learning and wisdom,ambitious.]📚";
+}
+#work:checked ~ .container .display::after {
+  content: "You are now:Workaholic & your alter ego name is Caro/valley [ Dedicated, hardworking, persistent.]💼";
+}
+#business:checked ~ .container .display::after {
+  content: "You are now:The Strategist& your alter ego name is Vex/ Arden[Visionary, innovative, risk-taker, always building.]🚀 ";
+}
+#journaling:checked ~ .container .display::after {
+  content: "You are now:The Philosopher  & your alter ego name is Rahin/Luma[Deep thinker, introspective, grounded in self-awareness.]📝 ";
+}
+#teacher:checked ~ .container .display::after {
+  content: "You are now:The Guide & your alter ego name is Dex/Soren[Patient, empowering, articulate, clear communicator.]🎓 ";
+}
+#artist:checked ~ .container .display::after {
+  content: "You are now:Artistic Soul & your alter ego name is Sol/Nyra [Creative, expressive, visionary.]🎨 ";
+}
+#mindfulness:checked ~ .container .display::after {
+  content: "You are now:The Mystic  & your alter ego name is  Sage/Eliyen[Present, balanced, seeker of inner truth.]🧘‍♂️";
+}
+#crisis:checked ~ .container .display::after {
+  content: "You are now:The Operator & your alter ego name is Dray/Kael[Calm under pressure, task-focused.]⚙️";
+}
+#social:checked ~ .container .display::after {
+  content: "You are now:The Observer& your alter ego name is Zia/Lux[Mindful socializer, insightful.]📱";
+}
+#workout:checked ~ .container .display::after {
+  content: "You are now:The Molt & your alter ego name is Rex/Lyra Valea[the fire,where fire transforms raw material into weapons]🏋️‍♀️ / 🏋️";
+}
+
+.top-left-container {
+  position: absolute;
+  top: 40px;
+  left: 50px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* space between logo and menu */
+}
+
+/* //////////////quote container /////////////////////*/
+
+
+
+.quote-container {
+  justify-content: center;
+  justify-items: center;
+  width: 100%;
+  display: flex;
+  /* justify-content: space-around; */
+  margin: 11px 0px 50px -5px;
+  z-index: 10;
+  backdrop-filter: blur;
+  
+}
+
+.quote-box textarea {
+  height: 50px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  justify-items: center;
+  border: none;
+  resize: none;
+  padding: 0px;
+  outline: none;
+   backdrop-filter: blur;
+}
+
+.quote-box {
+  height: auto;
+  /* width: 60%; */
+  /* max-width: 600px; */
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0);
+  border: 1px solid #f3e5e5;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  box-shadow: 0 0 5px rgba(10, 79, 228, 0.2);
+  animation: flicker 3s infinite ease-in-out alternate;
+   backdrop-filter: blur;
+}
+
+
+.quote-input {
+  width: 60%;
+  max-width: 310px;
+  height: 70px;
+  font-size: 1em;
+  padding: 10px;
+  border: 2px solid #6c6e703a;
+  border-radius: 8px;
+  resize: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  outline: none;
+  color: white;
+  background-color: #020101;
+  z-index: 10;
+  box-shadow: 0 0 5px rgba(44, 99, 218, 0.2);
+  animation: flicker 3s infinite ease-in-out alternate;
+}
+
+.quote-input::placeholder {
+  font-size: 12px; /* Or any size you prefer */
+}
+
+/* ///////////date card////// */
+
+
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  margin: 18px 18px 0px 0px;
+  justify-content: flex-end;
+  z-index: 10;
+  /* padding-right: 40px; */
+}
+
+textarea.date-input {
+  margin: 15px 25px 0px 0px;
+  font-size: 10px;
+  height: 15px;
+  width: 160px;
+  border: 1px solid #ccc;
+  padding: 2px 6px 0px 10px;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+.date-box {
+  display: flex;
+  margin: 0px 0px 0px 3px;
+  padding-right: 0px;
+}
+
+/* date box and productivity box */
+
+.pute {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.switch {
+  background: rgba(7, 10, 10, 0.986);
+  border: 1px solid rgb(82, 87, 82);
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  width: 180px;
+  /* font-family: a; */
+  font-size: 11px;
+  /* margin: 10px px 0px 0px; */
+}
+
+.switch h3 {
+  margin: 0 0 5px 0;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  justify-items: center;
+  color: rgb(156, 158, 156);
+}
+.options a {
+  display: flex;
+  justify-items: center;
+
+  text-decoration: none;
+  color: #b0aeb4cb;
+  margin-bottom: 5px;
+  /* margin: 1px px 0px 0px;  */
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  border: 1px solid #b0aeb450;
+  padding: 3px;
+}
+
+.options a:hover {
+  background-color: #f3eeeefa;
+  color: #000;
+}
+
+/* headline horizontal rotation */
+.headline-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to right, #010313, #000000);
+  /* background-color: #02000f; */
+  color: rgb(145, 142, 142);
+  overflow: hidden;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  /* font-weight: ; */
+  white-space: nowrap;
+  z-index: 30;
+}
+.scrolling-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll-left 50s linear infinite;
+  z-index: 10;
+}
+
+/* Duplicate the text to create seamless loop */
+
+.scrolling-text span {
+  padding-right: 25px; /* space between repeats */
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* //   middlebodycss */
+
+.container2 {
+  display: flex;
+  /* flex-direction: column; */
+   align-items: flex-start;
+  /* grid-template-columns: repeat(3, 1fr); */
+  gap: 10px;
+  width: 100%;
+  max-width: 1200px;
+  margin: -36px 1px 1px 1px;
+
+}
+
+
+
+
+
+
+.right-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+   margin: -5px 1px 10px -0px;
+}
+
+
+
+.card {
+  position: relative;
+  background: rgba(73, 69, 69, 0);
+  border: 1px solid rgba(124, 117, 141, 0.452);
+  padding: 10px;
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 10px rgba(109, 54, 54, 0.205);
+  width: 180px;
+  height: 180px;
+  margin: -5px 1px 10px -30px;
+  z-index: 10;
+  gap:10px;
+  box-shadow: 0 0 10px rgba(88, 53, 245, 0.336);
+}
+
+
+
+
+.card3-pomodoro {
+    text-align:center;
+  background: rgba(73, 69, 69, 0);
+  border: 1px solid rgba(124, 117, 141, 0.452);
+  padding: 10px;
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 10px rgba(109, 54, 54, 0.205);
+  width: 180px;
+  height: 180px;
+  margin: -6px;
+  z-index: 10;
+    box-shadow: 0 0 10px rgba(88, 53, 245, 0.336);
+  
+}
+
+.latestnews {
+   /* background: rgba(0, 0, 0, 0.7); */
+   /* position: absolute; */
+    background: rgba(14, 12, 12, 0.74);
+  border: 1px solid rgba(220, 209, 245, 0.267);
+  padding: 10px;
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 10px rgba(221, 61, 61, 0.336);
+  width: 400px;
+  height: 150px;
+  /* gap: 10px; */
+  margin: 38px 0px 0px -13px;
+}
+
+/* //////////////1st card//////////////// */
+
+.card1 {
+  
+  border: 1px solid rgba(122, 121, 121, 0.192);
+  padding: 7px;
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 20px rgba(0,255,255,0.2);
+  width: 180px;
+  height: 20px;
+  margin: 0px 4px 0px 3px;
+
+  background: rgba(8, 10, 14, 0.993);
+  border: 1px solid rgb(82, 87, 82);
+  min-height: 130px;
+  color: rgb(176, 185, 176);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.prioritized-task-box {
+  width: 156px;
+  min-height: 80px;
+  background: rgba(28, 201, 66, 0.1);
+  border: 1px solid rgba(12, 255, 202, 0.253);
+  border-radius: 10px;
+  padding: 10px;
+  color: rgb(243, 233, 233);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 300;
+  /* resize: vertical; */
+  outline: none;
+  backdrop-filter: blur(3px);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-family: "Share Tech Mono", monospace;
+  font-style: normal;
+
+}
+
+.todo-input::placeholder {
+  color: rgb(117, 114, 114);
+}
+
+.ffbox {
+      display: flex;
+      flex-direction: column;
+      justify-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 200px;
+      margin-top: 50px ;
+      /* margin-left: ; */
+      margin-right: auto;
+    }
+
+    .card2 {
+      background: rgba(24, 23, 23, 0.05);
+      border: 1px solid rgba(87, 124, 116, 0.281);
+      padding: 0px 9px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      position: relative;
+      /* font-weight: 300; */
+      font-size: 10px;
+    }
+
+    /* Hide options by default */
+    .card2 .options {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 10px;
+    }
+
+    /* Show options on hover */
+    .card2:hover .options {
+      display: flex;
+    }
+
+    /* Button styles */
+    .card2 .option-btn {
+      background: rgba(7, 63, 35, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 1px 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      /* justify-content: space-between; */
+      justify-content: flex-start;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+
+    .card2 .option-btn:hover {
+      background: rgba(248, 247, 247, 0.2);
+      font-weight: 300;
+    }
+
+   
+    /* .card2.option-btn.selected::after {
+      content: ✅;
+      margin-left: 10px;
+    } */
+
+
+    .option-btn.selected::after {
+      content: "✅" !important;
+      margin-left: 10px;
+      pointer-events: none;
+    }
+
+    
+.card7 {
+  background: rgba(218, 12, 12, 0.05);
+  border: 1px solid rgba(122, 121, 121, 0.192);
+  padding: 7px;
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  width: 180px;
+  height: 290px;
+  margin: 50px 4px 0px 69px;
+  margin-right: 16px;
+  background: rgba(8, 10, 14, 0.993);
+  border: 1px solid rgb(82, 87, 82);
+  min-height: 130px;
+  color: rgb(176, 185, 176);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: rgba(158, 33, 33, 0.507) 0px 0px 10px;
+}
+
+
+.todolist-box {
+  width: 156px;
+  min-height: 240px;
+  background: rgba(98, 100, 98, 0.027);
+  border: 1px solid #e8f8f541;
+  border-radius: 10px;
+  padding: 10px;
+  color: rgb(201, 18, 18);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 300;
+  resize: vertical;
+  outline: none;
+  backdrop-filter: blur(3px);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-family: "Share Tech Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.todo-input::placeholder {
+  color: rgb(117, 114, 114);
+}
+
+/* card2 AKA middle card */
+
+.clock {
+  background: rgba(21, 66, 15, 0.3);
+  border: 2px solid rgb(23, 57, 109);
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  margin: 30px auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px rgb(17, 46, 21);
+}
+
+.clock::before {
+  content: "";
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.clock .play {
+  width: 0;
+  height: 0;
+  border-left: 30px solid rgb(255, 255, 255);
+  border-top: 20px solid transparent;
+  border-bottom: 20px solid transparent;
+  cursor: pointer;
+}
+
+button {
+  background: transparent;
+  border: 1px solid rgba(97, 100, 100, 0.699);
+  color: rgba(232, 241, 241, 0.808);
+  /* padding: 0px 2px; */
+  border-radius: 6px;
+  margin: 2px;
+  cursor: pointer;
+  transition: 0.1s;
+  /* overflow: visible; */
+}
+
+button:hover {
+  background: rgb(139, 141, 141);
+  color: rgb(5, 5, 5);
+}
+
+.news {
+  color: pink;
+}
+
